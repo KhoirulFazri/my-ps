@@ -1,27 +1,27 @@
 # MyPS Console Rental (`source-code`)
 
-Aplikasi Next.js 15 + TypeScript + Prisma (PostgreSQL) untuk **MyPS Console Rental**.
+Folder aplikasi Next.js 15, TypeScript, dan Prisma untuk MyPS Console Rental.
 
-## Quick Commands
+## Cara Jalankan
 
 ```bash
-# 1. Start PostgreSQL container (dari docker-compose.yml di root)
+# 1. Jalankan PostgreSQL dari docker-compose.yml di folder root (port 5433)
 npm run db:up
 
-# 2. Push schema & isi data demo (admin, user, konsol, promo, transaksi, ulasan)
+# 2. Push schema dan masukkan data demo
 npm run db:setup
 
-# 3. Jalankan dev server di http://localhost:3000
+# 3. Jalankan server lokal di http://localhost:3000
 npm run dev
 ```
 
-## Verifikasi & Testing
+## Cek Kode & Test
 
 ```bash
 npm run test       # Vitest unit & API tests
-npm run typecheck  # TypeScript strict check
+npm run typecheck  # TypeScript check
 npm run lint       # ESLint check
 npm run build      # Production build
 ```
 
-Lihat dokumentasi lengkap di [README.md](../README.md).
+Penjelasan struktur repo dan endpoint API ada di [README.md](../README.md).

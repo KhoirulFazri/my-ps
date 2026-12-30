@@ -101,7 +101,7 @@ export function ReviewsSection({
                   Beri Rating untuk MyPS
                 </h2>
                 <p className="mt-2 text-sm text-slate-400">
-                  Pengalaman nyata dari para gamer yang telah menyewa konsol di MyPS.
+                  Catatan singkat dari penyewa yang pernah ambil unit di MyPS.
                 </p>
               </div>
 

@@ -56,7 +56,7 @@ async function main() {
       platform: ConsolePlatform.PLAYSTATION,
       series: "PS5",
       description:
-        "Konsol generasi terbaru dengan SSD ultra-cepat, ray tracing 4K 120Hz, dan 2 kontroler DualSense haptic feedback. Siap langsung main untuk mabar maupun solo story.",
+        "Unit PS5 versi disc lengkap dengan 2 stik DualSense. Loading cepat, grafis 4K 120Hz, pas buat mabar bola atau tamatin game story.",
       specs: [
         "2x DualSense Wireless Controller",
         "4K 120Hz HDR Support",
@@ -82,7 +82,7 @@ async function main() {
       platform: ConsolePlatform.PLAYSTATION,
       series: "PS5 Slim",
       description:
-        "Desain lebih ringkas dengan storage 1TB penuh game digital AAA pilihan. Pilihan favorit untuk rental harian maupun paket akhir pekan.",
+        "Bodi lebih ringkas dengan storage 1TB berisi game digital AAA. Favorit buat sewa harian sampai akhir pekan.",
       specs: [
         "2x DualSense Wireless Controller",
         "1TB NVMe SSD",
@@ -107,7 +107,7 @@ async function main() {
       platform: ConsolePlatform.PLAYSTATION,
       series: "PS4 Pro",
       description:
-        "Performa stabil 4K upscaled dengan koleksi puluhan game populer untuk tongkrongan. Hemat, lengkap, dan bebas ribet.",
+        "Performa stabil di 4K upscaled dengan puluhan game bola dan fighting yang biasa dicari buat nongkrong.",
       specs: [
         "2x DualShock 4 Original",
         "1TB Storage Full Game",
@@ -133,7 +133,7 @@ async function main() {
       platform: ConsolePlatform.PLAYSTATION,
       series: "PS4 Slim",
       description:
-        "Opsi paling ekonomis untuk seru-seruan di kosan atau rumah bersama teman. Suara kipas senyap dan hemat listrik.",
+        "Pilihan paling terjangkau buat main di kos atau rumah. Kipas senyap dan daya listrik lebih rendah.",
       specs: [
         "2x DualShock 4 Wireless",
         "500GB Storage",
@@ -158,7 +158,7 @@ async function main() {
       platform: ConsolePlatform.XBOX,
       series: "Xbox Series X",
       description:
-        "Konsol terkuat dari Xbox lengkap dengan Xbox Game Pass Ultimate. Nikmati ratusan judul game instan termasuk Forza Horizon 5 & Halo Infinite.",
+        "Sudah aktif Xbox Game Pass Ultimate, jadi ratusan judul game termasuk Forza Horizon 5 dan Halo Infinite bisa langsung dicoba.",
       specs: [
         "2x Xbox Wireless Controller",
         "1TB Custom NVMe SSD",
@@ -183,7 +183,7 @@ async function main() {
       platform: ConsolePlatform.XBOX,
       series: "Xbox Series S",
       description:
-        "Next-gen kompak yang mudah dibawa ke mana saja dengan katalog Game Pass melimpah.",
+        "Ukuran ringkas, gampang dibawa ke mana-mana, dan tetap dapat akses penuh katalog Xbox Game Pass.",
       specs: [
         "2x Xbox Wireless Controller",
         "512GB NVMe SSD",
@@ -208,7 +208,7 @@ async function main() {
       platform: ConsolePlatform.NINTENDO,
       series: "Switch OLED",
       description:
-        "Cocok untuk kumpul keluarga atau nongkrong! Layar OLED tajam, bisa handheld maupun colok TV lengkap dengan 4 Joy-Con.",
+        "Enak buat kumpul keluarga atau bareng teman. Bisa dipakai handheld atau colok TV, sudah dapat 4 Joy-Con.",
       specs: [
         "Layar OLED 7-inch Vivid",
         "4x Joy-Con + Dock TV",
@@ -233,7 +233,7 @@ async function main() {
       platform: ConsolePlatform.ACCESSORY,
       series: "Bundle TV",
       description:
-        "Paket lengkap anti ribet untuk acara ulang tahun, gathering, atau turnamen mini. Sudah termasuk PS5, 4 stik DualSense, dan Smart TV 43 inch 4K.",
+        "Paket buat acara ulang tahun, gathering, atau turnamen mini. Sudah termasuk PS5, 4 stik DualSense, dan Smart TV 43 inch 4K.",
       specs: [
         "1x PS5 + 4x DualSense Controller",
         "1x Smart TV 43\" 4K + Standing Bracket",
@@ -416,35 +416,35 @@ async function main() {
           authorName: "Bagas Pratama",
           rating: 5,
           comment:
-            "PS5 mulus banget, 2 stik DualSense responsif semua, game EA FC 25 & Spider-Man 2 sudah ready. Kurir antar tepat waktu dan ramah!",
+            "PS5 mulus, 2 stik DualSense tidak ada drift, EA FC 25 sama Spider-Man 2 sudah siap main. Kurirnya datang tepat waktu.",
         },
         {
           consoleId: ps4Pro.id,
           authorName: "Slamet Raharjo",
           rating: 5,
           comment:
-            "Proses pemesanan cepat, invoice jelas, konfirmasi WhatsApp langsung dibalas admin. Solusi terbaik buat mabar bareng teman!",
+            "Pesan lewat web gampang, rincian biaya langsung kelihatan. Admin di WhatsApp juga cepat balas.",
         },
         {
           consoleId: xboxX.id,
           authorName: "Raka Mahendra",
           rating: 5,
           comment:
-            "Xbox Series X + Game Pass Ultimate mantap parah! Harga bersahabat, unit bersih dan semua kabel lengkap.",
+            "Baru pertama coba Xbox Series X pakai Game Pass Ultimate, game balapannya banyak. Unit bersih dan kabel lengkap.",
         },
         {
           consoleId: ps5.id,
           authorName: "Dina Kusuma",
           rating: 4,
           comment:
-            "Praktis dan hemat buat acara keluarga. Unit sampai sesuai jadwal, cara pakai juga dijelasin sama kurirnya.",
+            "Lumayan hemat buat acara kumpul keluarga di rumah. Kurirnya juga bantu pasangkan HDMI ke TV sampai nyala.",
         },
         {
           consoleId: seededConsoles[6]?.id ?? ps5.id,
           authorName: "Fajar Nugroho",
           rating: 5,
           comment:
-            "Switch OLED Party Pack bikin kumpul teman makin seru. Mario Kart 8 lancar jaya, pasti sewa lagi di MyPS!",
+            "Switch OLED Party Pack kepakai banget pas nongkrong di kos. Main Mario Kart berempat lancar.",
         },
       ],
     });

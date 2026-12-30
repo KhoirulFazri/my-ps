@@ -15,8 +15,8 @@ export function Footer() {
           <div className="space-y-4">
             <BrandLogo />
             <p className="text-sm leading-relaxed text-slate-400">
-              MyPS, Bawa Keseruan Game ke Rumahmu. Aplikasi web pemesanan dan
-              manajemen rental konsol PlayStation, Xbox, dan Nintendo Switch.
+              Rental harian PlayStation, Xbox, dan Nintendo Switch di Purwokerto.
+              Cek stok, pesan lewat web, lalu pilih diantar atau ambil di store.
             </p>
             <div className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-3.5 py-2 text-xs font-medium text-blue-300">
               <GraduationCap className="h-4 w-4 shrink-0" />

@@ -105,7 +105,7 @@ export default async function HomePage() {
                   Pilih Konsol Favoritmu
                 </h2>
                 <p className="mt-1 text-sm text-slate-400">
-                  Stok diperbarui secara real-time langsung dari gudang MyPS.
+                  Jumlah stok mengikuti unit yang sedang kosong di gudang.
                 </p>
               </div>
               <Link

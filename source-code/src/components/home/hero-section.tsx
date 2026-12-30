@@ -32,30 +32,30 @@ export interface SimpleConsoleItem {
 
 const SLIDES = [
   {
-    badge: "NEXT-GEN 4K 120HZ",
-    title: "Bawa Keseruan PS5 & Xbox ke Rumahmu",
+    badge: "PS5 & XBOX SERIES X READY",
+    title: "Sewa PS5 & Xbox Langsung ke Rumah",
     subtitle:
-      "Mainkan EA Sports FC 25, Spider-Man 2, Tekken 8, hingga Forza Horizon 5 tanpa harus beli konsol. Unit bersih, stik original, diantar langsung ke depan pintu.",
+      "Mau main EA Sports FC 25, Spider-Man 2, Tekken 8, atau Forza Horizon 5 tanpa beli unitnya? Pilih konsolnya, tentukan tanggal, kurir kami antar ke lokasi.",
     accent: "from-blue-600/30 via-indigo-600/20 to-obsidian-950",
     ctaLabel: "Sewa PS5 Sekarang",
     ctaHref: "/order?platform=PLAYSTATION",
   },
   {
-    badge: "PROMO AKHIR PEKAN • MYPS10",
-    title: "Mabar Makin Hemat Diskon Hingga 15%",
+    badge: "KODE PROMO: MYPS10",
+    title: "Diskon Akhir Pekan Sampai 15%",
     subtitle:
-      "Gunakan kode MYPS10 atau NEWGAMER saat checkout. Tersedia paket bundling PS5 + Smart TV 43\" 4K + 4 stik DualSense untuk acara nongkrong & gathering.",
+      "Pakai kode MYPS10 atau NEWGAMER waktu checkout. Kalau mau buat acara kumpul atau turnamen kecil, ada juga paket PS5 plus Smart TV 43 inch dan 4 stik DualSense.",
     accent: "from-orange-500/25 via-violet-600/20 to-obsidian-950",
-    ctaLabel: "Lihat Paket & Promo",
+    ctaLabel: "Lihat Katalog & Promo",
     ctaHref: "/catalog",
   },
   {
     badge: "XBOX GAME PASS ULTIMATE",
-    title: "Ratusan Game Instan di Xbox Series X",
+    title: "Tarif Harian Mulai Rp 75.000",
     subtitle:
-      "Sewa harian mulai Rp 75.000/hari untuk PS4 Slim sampai Xbox Series X & Switch OLED. Proses booking cepat dengan konfirmasi otomatis lewat WhatsApp.",
+      "Tersedia dari PS4 Slim sampai Xbox Series X dan Switch OLED. Stok kelihatan langsung di website, jadi tidak perlu tanya-tanya manual dulu.",
     accent: "from-emerald-500/25 via-cyan-600/20 to-obsidian-950",
-    ctaLabel: "Jelajahi Katalog",
+    ctaLabel: "Buka Katalog",
     ctaHref: "/catalog?platform=XBOX",
   },
 ];

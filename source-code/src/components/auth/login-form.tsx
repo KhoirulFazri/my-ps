@@ -56,7 +56,7 @@ export function LoginForm({
       <div className="text-center">
         <h1 className="text-2xl font-extrabold text-white">Masuk ke MyPS</h1>
         <p className="mt-1.5 text-sm text-slate-400">
-          Nikmati kemudahan pesan konsol & pantau riwayat sewa
+          Masuk untuk cek riwayat sewa dan percepat proses checkout.
         </p>
       </div>
 

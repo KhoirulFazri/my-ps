@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | MyPS Console Rental",
   },
   description:
-    "Bawa keseruan game ke rumahmu! Rental PlayStation 5, PS4 Pro, Xbox Series X, dan Nintendo Switch dengan antar-jemput cepat, game terlengkap, dan harga transparan.",
+    "Rental PlayStation 5, PS4, Xbox Series X, dan Nintendo Switch area Purwokerto. Bisa diantar ke rumah atau ambil di store.",
 };
 
 export default function RootLayout({

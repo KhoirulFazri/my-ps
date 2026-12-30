@@ -4,21 +4,21 @@ import { CalendarCheck, Gamepad2, Truck, Sparkles } from "lucide-react";
 const BENEFITS = [
   {
     image: "/assets/images/isi3.png",
-    title: "Pilihan Game Terlengkap",
+    title: "Game Sudah Terinstall",
     description:
-      "Tersedia puluhan judul AAA & multiplayer populer seperti EA FC 25, Spider-Man 2, Tekken 8, GTA V, hingga Forza Horizon 5 siap langsung dimainkan.",
+      "EA FC 25, Spider-Man 2, Tekken 8, GTA V, sampai Forza Horizon 5 sudah siap di penyimpanan. Begitu konsol dinyalakan, bisa langsung main tanpa tunggu download.",
   },
   {
     image: "/assets/images/isi2.png",
-    title: "Layanan Cepat & Mudah",
+    title: "Booking Cepat & Jelas",
     description:
-      "Pemesanan online hitungan menit dengan pilihan antar langsung ke rumah atau ambil di store, jadwal fleksibel, serta transparansi harga tanpa biaya tersembunyi.",
+      "Stok dan total biaya langsung muncul sebelum pesan. Kamu tinggal pilih mau diantar kurir ke alamat atau ambil sendiri di store.",
   },
   {
     image: "/assets/images/isi1.png",
-    title: "Dukungan Pelanggan Responsif",
+    title: "Unit Dicek Sebelum Kirim",
     description:
-      "Setiap unit melewati QC dan sanitasi sebelum dikirim. Tim teknis MyPS siap membantu instalasi maupun kendala selama masa sewa lewat WhatsApp.",
+      "Setiap stik, kabel HDMI, dan kipas konsol kami cek dulu sebelum keluar gudang. Kalau ada kendala saat pasang ke TV, tinggal chat admin di WhatsApp.",
   },
 ];
 
@@ -26,26 +26,26 @@ const STEPS = [
   {
     step: "01",
     icon: Gamepad2,
-    title: "Pilih Konsol & Jadwal",
-    desc: "Tentukan seri PlayStation, Xbox, atau Nintendo serta durasi sewa minimal 1 hari.",
+    title: "Pilih Konsol & Tanggal",
+    desc: "Tentukan unit PlayStation, Xbox, atau Switch serta durasi sewa (minimal 1 hari).",
   },
   {
     step: "02",
     icon: CalendarCheck,
     title: "Isi Data & Bayar",
-    desc: "Pilih antar atau pickup, masukkan promo, lalu selesaikan lewat QRIS, transfer bank, e-wallet, atau COD.",
+    desc: "Pilih antar atau pickup, masukkan kode promo bila ada, lalu bayar lewat QRIS, bank, e-wallet, atau tunai.",
   },
   {
     step: "03",
     icon: Truck,
-    title: "Unit Diantar / Diambil",
-    desc: "Konfirmasi otomatis ke WhatsApp admin. Kurir mengantar unit tepat waktu ke lokasimu.",
+    title: "Konfirmasi & Serah Terima",
+    desc: "Kirim ringkasan invoice lewat tombol WhatsApp. Kurir antar unit sesuai jam yang disepakati.",
   },
   {
     step: "04",
     icon: Sparkles,
-    title: "Langsung Main & Puas",
-    desc: "Colok ke TV, mainkan game favorit bersama teman, dan pantau status pengembalian dari website.",
+    title: "Colok TV, Langsung Main",
+    desc: "Semua kabel sudah lengkap. Status sewa sampai jadwal pengembalian bisa dicek kapan saja di halaman Lacak.",
   },
 ];
 
@@ -55,13 +55,13 @@ export function WhyMyPS() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
-            Keunggulan Kami
+            Kenapa MyPS
           </span>
           <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Mengapa Rental Konsol Game di MyPS?
+            Alasan Banyak Gamer Sewa di Sini
           </h2>
           <p className="mt-3 text-sm text-slate-400">
-            Dirancang agar pengalaman bermain game di rumah senyaman punya konsol sendiri.
+            Unit terawat, harga jelas dari awal, dan urusan antar-jemput tidak bikin repot.
           </p>
         </div>
 
@@ -93,14 +93,14 @@ export function WhyMyPS() {
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-                Alur Pemesanan
+                Alur Sewa
               </span>
               <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-                4 Langkah Mudah Mulai Bermain
+                Cara Pesan di MyPS
               </h3>
             </div>
             <p className="text-xs text-slate-400">
-              Estimasi waktu pemesanan kurang dari 2 menit
+              Cukup 4 langkah dari pilih unit sampai main.
             </p>
           </div>
 

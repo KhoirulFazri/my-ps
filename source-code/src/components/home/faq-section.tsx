@@ -6,24 +6,24 @@ import { cn } from "@/lib/utils";
 
 const FAQ_ITEMS = [
   {
-    q: "Apa saja syarat jaminan untuk menyewa konsol di MyPS?",
-    a: "Penyewa cukup menitipkan 1 identitas asli yang masih berlaku (KTP, SIM, KTM, KK, atau Paspor) saat serah terima unit. Identitas dijaga aman dan dikembalikan penuh begitu unit selesai disewa.",
+    q: "Syarat jaminan sewanya apa saja?",
+    a: "Cukup titip 1 identitas asli yang masih aktif (KTP, SIM, KTM, KK, atau Paspor) saat serah terima. Identitas dikembalikan langsung begitu unit selesai disewa.",
   },
   {
-    q: "Bagaimana cara kerja layanan Antar ke Lokasi vs Ambil di Store?",
-    a: "Untuk layanan Antar (Delivery), kurir MyPS mengantar sekaligus mengecek koneksi ke TV di wilayah Purwokerto & sekitarnya dengan biaya flat Rp 15.000. Untuk Ambil di Store (Pickup), bebas ongkir dan bisa diambil langsung sesuai jadwal.",
+    q: "Bedanya layanan Antar sama Ambil di Store apa?",
+    a: "Kalau pilih Antar (Delivery), kurir kami kirim unit ke rumah atau kos area Purwokerto sekaligus bantu tes ke TV, ongkir flat Rp 15.000. Kalau Ambil di Store (Pickup), gratis ongkir dan tinggal datang sesuai jadwal.",
   },
   {
-    q: "Apakah bisa request judul game tertentu sebelum pengiriman?",
-    a: "Bisa! Tuliskan judul game yang ingin dimainkan di kolom Catatan saat checkout. Jika game tersedia di library kami, tim akan menginstalkannya sebelum unit dikirim.",
+    q: "Bisa request game tertentu sebelum unit dikirim?",
+    a: "Bisa. Tulis saja judul gamenya di kolom catatan waktu checkout. Selama gamenya ada di koleksi kami, kami siapkan dulu sebelum unit diantar.",
   },
   {
-    q: "Bagaimana metode pembayaran dan konfirmasinya?",
-    a: "Kami menerima QRIS, Transfer Bank (BCA, BRI, Mandiri, BNI), E-Wallet (GoPay, OVO, DANA, ShopeePay), serta Bayar di Tempat (COD/Tunai). Setelah checkout, Anda mendapat kode booking & tombol konfirmasi instan ke WhatsApp admin.",
+    q: "Pembayarannya lewat apa saja?",
+    a: "Tersedia QRIS, transfer bank (BCA, BRI, Mandiri, BNI), e-wallet (GoPay, OVO, DANA, ShopeePay), dan bayar tunai saat serah terima. Setelah pesan, kode booking dan link WhatsApp konfirmasi langsung muncul di halaman invoice.",
   },
   {
-    q: "Bagaimana jika saya ingin memperpanjang durasi sewa?",
-    a: "Hubungi admin lewat WhatsApp minimal 3 jam sebelum batas waktu selesai dengan menyertakan kode booking Anda. Perpanjangan akan diproses selama unit belum dibooking pelanggan lain.",
+    q: "Kalau mau perpanjang durasi sewa bagaimana caranya?",
+    a: "Chat admin lewat WhatsApp minimal 3 jam sebelum jam selesai, sertakan kode booking kamu. Selama unit belum ada antrean booking berikutnya, perpanjangan bisa langsung diproses.",
   },
 ];
 
@@ -38,7 +38,7 @@ export function FaqSection() {
             Bantuan & FAQ
           </span>
           <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Pertanyaan yang Sering Diajukan
+            Yang Sering Ditanyakan
           </h2>
         </div>
 

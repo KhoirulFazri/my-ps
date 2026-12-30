@@ -27,7 +27,7 @@ export default async function TrackPage({
             Lacak Status Pesananmu
           </h1>
           <p className="mt-2 text-sm text-slate-400">
-            Cek progres verifikasi, pengantaran kurir, hingga jadwal pengembalian unit.
+            Masukkan kode booking untuk lihat status verifikasi sampai jadwal pengembalian unit.
           </p>
         </div>
 

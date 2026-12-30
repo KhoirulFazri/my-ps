@@ -86,8 +86,7 @@ export default async function OrderPage({
             Pesan Konsol Sekarang
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            Lengkapi detail penyewaan di bawah. Invoice dan tombol konfirmasi WhatsApp
-            otomatis dibuat begitu pesanan berhasil.
+            Isi detail sewa di bawah. Setelah submit, kode booking dan link WhatsApp konfirmasi langsung muncul di halaman invoice.
           </p>
         </div>
 
