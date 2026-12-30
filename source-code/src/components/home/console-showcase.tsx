@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { ConsolePlatform } from "@prisma/client";
 import { PlatformBadge } from "@/components/ui/status-badge";
+import { PlatformLogo, PlayStationSymbols } from "@/components/ui/brand-icons";
 import { formatRupiah, cn } from "@/lib/utils";
 
 export interface CatalogConsole {
@@ -80,12 +81,21 @@ export function ConsoleShowcase({
               type="button"
               onClick={() => setPlatform(tab.value)}
               className={cn(
-                "rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm",
+                "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm",
                 platform === tab.value
                   ? "bg-blue-600 text-white shadow-glow"
                   : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
               )}
             >
+              {tab.value !== "ALL" && (
+                <PlatformLogo
+                  platform={tab.value}
+                  className={cn(
+                    "h-4 w-4",
+                    platform === tab.value && "text-white"
+                  )}
+                />
+              )}
               {tab.label}
             </button>
           ))}
@@ -144,15 +154,20 @@ export function ConsoleShowcase({
 
                   <div className="relative z-10 mt-6 flex items-end justify-between">
                     <div>
-                      <p className="font-mono text-xs uppercase tracking-widest text-slate-400">
-                        {item.series}
-                      </p>
+                      <div className="flex items-center gap-2">
+                        <p className="font-mono text-xs uppercase tracking-widest text-slate-400">
+                          {item.series}
+                        </p>
+                        {item.platform === "PLAYSTATION" && (
+                          <PlayStationSymbols className="scale-90" />
+                        )}
+                      </div>
                       <h3 className="mt-1 text-lg font-bold text-white line-clamp-1">
                         {item.name}
                       </h3>
                     </div>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-cyan-400">
-                      <Gamepad2 className="h-6 w-6" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                      <PlatformLogo platform={item.platform} className="h-7 w-7" />
                     </div>
                   </div>
                 </div>

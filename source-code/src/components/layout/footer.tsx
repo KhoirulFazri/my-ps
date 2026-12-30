@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { MapPin, Clock, Github, GraduationCap, Info } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import {
+  PlatformLogo,
+  PaymentMethodsStrip,
+} from "@/components/ui/brand-icons";
 import { STORE_CONFIG } from "@/lib/constants";
 
 export function Footer() {
@@ -111,7 +115,41 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+        {/* Supported Platforms & Payment Methods Bar */}
+        <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-5">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+              Platform Konsol Tersedia
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-xl border border-blue-500/25 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-200">
+                <PlatformLogo platform="PLAYSTATION" className="h-4 w-5" />
+                PlayStation
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+                <PlatformLogo platform="XBOX" className="h-4 w-4" />
+                Xbox
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-200">
+                <PlatformLogo platform="NINTENDO" className="h-4 w-4" />
+                Nintendo Switch
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
+                <PlatformLogo platform="ACCESSORY" className="h-4 w-4" />
+                Paket TV
+              </span>
+            </div>
+          </div>
+
+          <div className="md:col-span-7">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+              Metode Pembayaran Didukung
+            </p>
+            <PaymentMethodsStrip />
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} {STORE_CONFIG.name} • Projek Akademik IPPL.</p>
           <p>Purwokerto, Jawa Tengah • Indonesia</p>
         </div>

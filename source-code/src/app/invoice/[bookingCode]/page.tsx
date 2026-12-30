@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { PaymentLogo, PlatformLogo } from "@/components/ui/brand-icons";
 import {
   OrderStatusBadge,
   PaymentStatusBadge,
@@ -190,12 +191,22 @@ export default async function InvoicePage({
               <tbody className="divide-y divide-white/5">
                 <tr>
                   <td className="py-4">
-                    <p className="font-semibold text-white">
-                      {transaction.console.name}
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      Seri {transaction.console.series}
-                    </p>
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+                        <PlatformLogo
+                          platform={transaction.console.platform}
+                          className="h-5 w-5"
+                        />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-white">
+                          {transaction.console.name}
+                        </p>
+                        <p className="text-xs text-slate-400">
+                          Seri {transaction.console.series}
+                        </p>
+                      </div>
+                    </div>
                   </td>
                   <td className="py-4 text-center font-mono">
                     {transaction.quantity}
@@ -222,10 +233,13 @@ export default async function InvoicePage({
                 <CreditCard className="h-4 w-4" />
                 Instruksi Pembayaran
               </p>
-              <p className="mt-2 font-semibold text-white">
-                {channelMeta?.label || transaction.paymentChannel}
-              </p>
-              <p className="mt-1 text-slate-400">
+              <div className="mt-2.5 flex items-center gap-2.5">
+                <PaymentLogo channel={transaction.paymentChannel} size="md" />
+                <span className="font-semibold text-white">
+                  {channelMeta?.label || transaction.paymentChannel}
+                </span>
+              </div>
+              <p className="mt-2 text-slate-400">
                 {channelMeta?.accountInfo ||
                   "Simulasi pembayaran (projek akademik MyPS)."}
               </p>

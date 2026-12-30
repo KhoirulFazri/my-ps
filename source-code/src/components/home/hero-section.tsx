@@ -17,6 +17,7 @@ import {
   Gamepad2,
 } from "lucide-react";
 import { formatRupiah, cn } from "@/lib/utils";
+import { PlatformLogo } from "@/components/ui/brand-icons";
 import type { ConsolePlatform } from "@prisma/client";
 
 export interface SimpleConsoleItem {
@@ -152,18 +153,30 @@ export function HeroSection({ consoles }: { consoles: SimpleConsoleItem[] }) {
 
             {/* Trust Stats + Carousel Controls */}
             <div className="mt-10 flex flex-col justify-between gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-              <div className="flex flex-wrap gap-5 text-xs text-slate-300 sm:text-sm">
-                <span className="inline-flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 sm:text-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/25 bg-blue-500/10 px-2.5 py-1 text-xs font-semibold text-blue-200">
+                  <PlatformLogo platform="PLAYSTATION" className="h-3.5 w-4" />
+                  PlayStation
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200">
+                  <PlatformLogo platform="XBOX" className="h-3.5 w-3.5" />
+                  Xbox
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-200">
+                  <PlatformLogo platform="NINTENDO" className="h-3.5 w-3.5" />
+                  Switch
+                </span>
+                <span className="inline-flex items-center gap-1.5">
                   <Truck className="h-4 w-4 text-cyan-400" />
-                  Antar Jemput Purwokerto
+                  Antar Jemput
                 </span>
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  Unit Original & Higienis
+                  Unit Original
                 </span>
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
                   <Zap className="h-4 w-4 text-amber-400" />
-                  Konfirmasi Instan WhatsApp
+                  QRIS &amp; E-Wallet
                 </span>
               </div>
 

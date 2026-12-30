@@ -33,6 +33,11 @@ import {
   STORE_CONFIG,
 } from "@/lib/constants";
 import { cn, formatRupiah } from "@/lib/utils";
+import {
+  PlatformLogo,
+  PaymentLogo,
+  PaymentMethodGroupLogos,
+} from "@/components/ui/brand-icons";
 import type { CatalogConsole } from "@/components/home/console-showcase";
 
 interface PrefillProps {
@@ -338,15 +343,20 @@ export function OrderForm({
                   type="button"
                   onClick={() => handlePlatformChange(platform)}
                   className={cn(
-                    "rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition sm:text-sm",
+                    "flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-xs font-semibold transition sm:text-sm",
                     selectedPlatform === platform
                       ? "border-blue-500 bg-blue-600/20 text-white shadow-glow"
                       : "border-white/10 bg-obsidian-950/60 text-slate-300 hover:border-white/25"
                   )}
                 >
-                  <div>{PLATFORM_META[platform].label}</div>
-                  <div className="mt-0.5 text-[11px] font-normal text-slate-400">
-                    {count} pilihan
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                    <PlatformLogo platform={platform} className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate">{PLATFORM_META[platform].label}</div>
+                    <div className="mt-0.5 text-[11px] font-normal text-slate-400">
+                      {count} pilihan
+                    </div>
                   </div>
                 </button>
               );
@@ -592,14 +602,17 @@ export function OrderForm({
                 type="button"
                 onClick={() => handlePaymentMethodChange(group.method)}
                 className={cn(
-                  "rounded-xl border p-4 text-left transition",
+                  "flex flex-col justify-between gap-3 rounded-xl border p-4 text-left transition",
                   paymentMethod === group.method
                     ? "border-blue-500 bg-blue-600/15 ring-1 ring-blue-500/50"
                     : "border-white/10 bg-obsidian-950/60 hover:border-white/25"
                 )}
               >
-                <p className="text-sm font-bold text-white">{group.title}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{group.subtitle}</p>
+                <div>
+                  <p className="text-sm font-bold text-white">{group.title}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{group.subtitle}</p>
+                </div>
+                <PaymentMethodGroupLogos method={group.method} />
               </button>
             ))}
           </div>
@@ -617,13 +630,14 @@ export function OrderForm({
                     type="button"
                     onClick={() => setPaymentChannel(ch.id)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-2 text-xs font-semibold transition",
+                      "inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition",
                       paymentChannel === ch.id
-                        ? "border-cyan-400 bg-cyan-500/15 text-cyan-200"
+                        ? "border-cyan-400 bg-cyan-500/15 text-cyan-200 ring-1 ring-cyan-400/40"
                         : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                     )}
                   >
-                    {ch.label}
+                    <PaymentLogo channel={ch.id} size="sm" />
+                    <span>{ch.label}</span>
                   </button>
                 ))}
               </div>
@@ -807,9 +821,14 @@ export function OrderForm({
                 </div>
               </dl>
 
-              <div className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300">
-                Pembayaran: <strong className="text-white">{paymentChannel}</strong> •
-                Jaminan: <strong className="text-white">{guaranteeType}</strong>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300">
+                <div className="flex items-center gap-2">
+                  <span>Bayar:</span>
+                  <PaymentLogo channel={paymentChannel} size="sm" />
+                </div>
+                <div>
+                  Jaminan: <strong className="text-white">{guaranteeType}</strong>
+                </div>
               </div>
 
               {error && (

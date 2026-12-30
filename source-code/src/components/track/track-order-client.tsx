@@ -20,6 +20,7 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
 } from "@/components/ui/status-badge";
+import { PaymentLogo } from "@/components/ui/brand-icons";
 import { DELIVERY_METHOD_LABELS, STATUS_META } from "@/lib/constants";
 import { cn, formatDateID, formatDateTimeID, formatRupiah } from "@/lib/utils";
 
@@ -242,9 +243,10 @@ export function TrackOrderClient({ initialCode = "" }: { initialCode?: string })
               <p className="text-xs text-slate-400">
                 Telepon: <span className="font-mono text-slate-300">{tx.customerPhone}</span>
               </p>
-              <p className="text-xs text-slate-400">
-                Pembayaran: <strong className="text-slate-200">{tx.paymentChannel}</strong>
-              </p>
+              <div className="flex items-center gap-2 text-xs text-slate-400 sm:justify-end">
+                <span>Pembayaran:</span>
+                <PaymentLogo channel={tx.paymentChannel} size="sm" />
+              </div>
               <p className="pt-2 font-mono text-xl font-extrabold text-cyan-300">
                 {formatRupiah(tx.totalPrice)}
               </p>
