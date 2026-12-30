@@ -159,7 +159,7 @@ export default async function InvoicePage({
                 </span>
               </p>
               <p className="font-semibold text-white">
-                {formatDateID(transaction.startDate)} –{" "}
+                {formatDateID(transaction.startDate)} s/d{" "}
                 {formatDateID(transaction.endDate)}
               </p>
               <p className="text-xs text-cyan-300">
@@ -227,7 +227,7 @@ export default async function InvoicePage({
               </p>
               <p className="mt-1 text-slate-400">
                 {channelMeta?.accountInfo ||
-                  "Simulasi pembayaran — projek akademik MyPS."}
+                  "Simulasi pembayaran (projek akademik MyPS)."}
               </p>
               <p className="mt-2 rounded-lg border border-blue-500/20 bg-blue-500/10 px-2.5 py-1.5 text-[11px] text-blue-300">
                 Mode Simulasi Akademik: tidak ada transaksi uang nyata. Nomor WhatsApp

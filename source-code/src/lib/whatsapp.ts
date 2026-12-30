@@ -40,7 +40,7 @@ export function buildOrderWhatsAppMessage(order: WhatsAppOrderSummary): string {
     `• *Kode Booking:* ${order.bookingCode}`,
     `• *Nama:* ${order.customerName}`,
     `• *Unit:* ${order.consoleName} (${order.quantity} unit)`,
-    `• *Jadwal:* ${formatDateID(order.startDate)} – ${formatDateID(order.endDate)} (${order.durationDays} hari)`,
+    `• *Jadwal:* ${formatDateID(order.startDate)} s/d ${formatDateID(order.endDate)} (${order.durationDays} hari)`,
     `• *Metode:* ${DELIVERY_METHOD_LABELS[order.deliveryMethod]}`,
     `• *Alamat:* ${order.customerAddress}`,
     `• *Pembayaran:* ${order.paymentChannel}`,

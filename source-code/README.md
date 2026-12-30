@@ -1,4 +1,4 @@
-# MyPS Console Rental — `source-code`
+# MyPS Console Rental (`source-code`)
 
 Aplikasi Next.js 15 + TypeScript + Prisma (PostgreSQL) untuk **MyPS Console Rental**.
 

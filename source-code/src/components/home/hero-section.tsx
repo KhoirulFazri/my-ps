@@ -268,7 +268,7 @@ export function HeroSection({ consoles }: { consoles: SimpleConsoleItem[] }) {
                       disabled={item.stock === 0}
                       className="bg-obsidian-900 text-white"
                     >
-                      {item.name} — {formatRupiah(item.pricePerDay)}/hari{" "}
+                      {item.name} - {formatRupiah(item.pricePerDay)}/hari{" "}
                       {item.stock > 0 ? `(Stok: ${item.stock})` : "(Habis)"}
                     </option>
                   ))

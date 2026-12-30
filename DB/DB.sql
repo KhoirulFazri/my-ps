@@ -1,4 +1,4 @@
--- MyPS Console Rental — PostgreSQL Schema (v2.0)
+-- MyPS Console Rental - PostgreSQL Schema (v2.0)
 -- Synchronized with source-code/prisma/schema.prisma
 
 CREATE TYPE "Role" AS ENUM ('USER', 'ADMIN');

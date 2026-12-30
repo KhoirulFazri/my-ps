@@ -224,7 +224,7 @@ export function TrackOrderClient({ initialCode = "" }: { initialCode?: string })
               <p className="text-xs text-slate-400">
                 Jadwal:{" "}
                 <strong className="text-slate-200">
-                  {formatDateID(tx.startDate)} – {formatDateID(tx.endDate)}
+                  {formatDateID(tx.startDate)} s/d {formatDateID(tx.endDate)}
                 </strong>
               </p>
               <p className="text-xs text-slate-400">

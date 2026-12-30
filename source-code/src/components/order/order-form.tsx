@@ -251,7 +251,7 @@ export function OrderForm({
     try {
       const addressToSend =
         deliveryMethod === "PICKUP" && customerAddress.trim().length < 5
-          ? `Pickup Store — ${STORE_CONFIG.address}`
+          ? `Pickup Store: ${STORE_CONFIG.address}`
           : customerAddress.trim();
 
       const res = await fetch("/api/transactions", {

@@ -17,7 +17,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "MyPS Console Rental — Sewa PS5, PS4, Xbox & Switch di Purwokerto",
+    default: "MyPS Console Rental - Sewa PS5, PS4, Xbox & Switch di Purwokerto",
     template: "%s | MyPS Console Rental",
   },
   description:

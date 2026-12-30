@@ -1,4 +1,4 @@
-# MyPS Console Rental — Full-Stack Web Application (v2.0)
+# MyPS Console Rental - Full-Stack Web Application (v2.0)
 
 Platform pemesanan dan manajemen rental konsol game (**PlayStation 5, PS4, Xbox Series X/S, Nintendo Switch, dan Paket TV**) berbasis **Next.js 15 (App Router), TypeScript, Tailwind CSS, Prisma 6, PostgreSQL, dan NextAuth v5**.
 

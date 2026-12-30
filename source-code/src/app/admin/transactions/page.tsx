@@ -232,7 +232,7 @@ export default function AdminTransactionsPage() {
                         {tx.console.name} ({tx.quantity}×)
                       </p>
                       <p className="text-xs text-slate-400">
-                        {formatDateID(tx.startDate)} – {formatDateID(tx.endDate)} ({tx.durationDays} hr)
+                        {formatDateID(tx.startDate)} s/d {formatDateID(tx.endDate)} ({tx.durationDays} hr)
                       </p>
                     </td>
                     <td className="py-3.5 pr-4">
@@ -309,7 +309,7 @@ export default function AdminTransactionsPage() {
                   {selected.console.name} × {selected.quantity}
                 </p>
                 <p className="text-slate-300">
-                  {formatDateID(selected.startDate)} – {formatDateID(selected.endDate)}
+                  {formatDateID(selected.startDate)} s/d {formatDateID(selected.endDate)}
                 </p>
                 <p className="mt-1 text-slate-400">
                   {DELIVERY_METHOD_LABELS[selected.deliveryMethod]}

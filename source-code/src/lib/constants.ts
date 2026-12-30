@@ -143,7 +143,7 @@ export const PAYMENT_OPTIONS: {
     title: "QRIS Instan",
     subtitle: "Simulasi pembayaran scan QR semua bank & e-wallet",
     channels: [
-      { id: "QRIS", label: "QRIS All Payment", accountInfo: "Simulasi QRIS — Projek Akademik MyPS (tanpa transaksi nyata)" },
+      { id: "QRIS", label: "QRIS All Payment", accountInfo: "Simulasi QRIS (Projek Akademik MyPS, tanpa transaksi nyata)" },
     ],
   },
   {
