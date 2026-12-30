@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,71 +7,201 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  USER
+  ADMIN
+}
 
+enum ConsolePlatform {
+  PLAYSTATION
+  XBOX
+  NINTENDO
+  ACCESSORY
+}
+
+enum DeliveryMethod {
+  DELIVERY
+  PICKUP
+}
+
+enum PaymentMethod {
+  QRIS
+  BANK_TRANSFER
+  EWALLET
+  CASH
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum TransactionStatus {
+  PENDING
+  CONFIRMED
+  IN_DELIVERY
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+enum GuaranteeType {
+  KTP
+  SIM
+  KTM
+  KK
+  PASSPORT
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
 
 model User {
-  id            Int       @id @default(autoincrement()) // Equivalent to SERIAL PRIMARY KEY
-  username      String?    @db.VarChar(255) @unique     // VARCHAR NOT NULL with a unique constraint
-  password      String?    @db.VarChar(255)             // VARCHAR NOT NULL
-  role          String?    @db.VarChar(255)             // VARCHAR NOT NULL
-  provider      String?    @db.VarChar(50)              // VARCHAR(50) NOT NULL
-  provider_id   String?   @db.VarChar(255)             // VARCHAR(255) NOT NULL
-  access_token  String?   @db.Text                     // TEXT, nullable
-  refresh_token String?   @db.Text                     // TEXT, nullable
-  token_expiry  DateTime?                             // TIMESTAMP, nullable
-  email         String?    @unique
-  emailVerified DateTime?
-  name          String?
-  created_at    DateTime  @default(now())              // TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  updated_at    DateTime?  @updatedAt                   // TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  accounts      Account[]
-  image          String?
-  Transaksi Transaksi[]                              // One-to-many relation with Transaksi
-}
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(255)
+  username     String?       @unique @db.VarChar(100)
+  email        String        @unique @db.VarChar(255)
+  password     String?       @db.VarChar(255)
+  role         Role          @default(USER)
+  phone        String?       @db.VarChar(30)
+  address      String?       @db.Text
+  image        String?       @db.Text
+  provider     String        @default("credentials") @db.VarChar(50)
+  providerId   String?       @map("provider_id") @db.VarChar(255)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
 
-model Ps {
-  id       Int         @id @default(autoincrement()) // Equivalent to SERIAL PRIMARY KEY
-  kategori String      @db.VarChar(255)              // VARCHAR NOT NULL
-  harga    String      @db.VarChar(255)              // VARCHAR NOT NULL
-  stok     Int                                      // INTEGER NOT NULL
+  accounts     Account[]
+  transactions Transaction[]
+  reviews      Review[]
 
-  Transaksi Transaksi[]                              // One-to-many relation with Transaksi
-}
-
-model Transaksi {
-  id            Int      @id @default(autoincrement()) // Equivalent to SERIAL PRIMARY KEY
-  user_id       Int?
-  ps_id         Int?
-  nama_cust     String   @db.VarChar(255)              // VARCHAR NOT NULL
-  no_hp         String   @db.VarChar(255)              // VARCHAR NOT NULL
-  alamat_cust   String   @db.VarChar(255)              // VARCHAR NOT NULL
-  waktu_pinjam  Int                                   // INTEGER NOT NULL
-  waktu_kembali Int                                   // INTEGER NOT NULL
-  harga_total   String   @db.VarChar(255)              // VARCHAR NOT NULL
-  
-  // Relations
-  User   User?   @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  Ps     Ps?     @relation(fields: [ps_id], references: [id], onDelete: Cascade)
+  @@map("users")
 }
 
 model Account {
-  id                Int      @id @default(autoincrement()) // Use an integer auto-incrementing primary key
-  userId            Int
-  type              String
-  provider          String
-  providerAccountId String
-  refresh_token     String?  // Optional string
-  access_token      String?  // Optional string
-  expires_at        Int?     // Optional integer for expiration timestamp
-  token_type        String?  // Optional string for token type
-  scope             String?  // Optional string for scope
-  id_token          String?  // Optional string for ID token
-  session_state     String?  // Optional string for session state
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                Int      @id @default(autoincrement())
+  userId            Int      @map("user_id")
+  type              String   @db.VarChar(50)
+  provider          String   @db.VarChar(50)
+  providerAccountId String   @map("provider_account_id") @db.VarChar(255)
+  refreshToken      String?  @map("refresh_token") @db.Text
+  accessToken       String?  @map("access_token") @db.Text
+  expiresAt         Int?     @map("expires_at")
+  tokenType         String?  @map("token_type") @db.VarChar(50)
+  scope             String?  @db.Text
+  idToken           String?  @map("id_token") @db.Text
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
 
-  @@unique([provider, providerAccountId]) // Ensure provider and providerAccountId are unique together
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
 }
 
+model Console {
+  id            Int             @id @default(autoincrement())
+  slug          String          @unique @db.VarChar(120)
+  name          String          @db.VarChar(255)
+  platform      ConsolePlatform
+  series        String          @db.VarChar(100)
+  description   String          @db.Text
+  specs         String[]
+  includedGames String[]        @map("included_games")
+  pricePerDay   Int             @map("price_per_day")
+  stock         Int             @default(0)
+  imageUrl      String?         @map("image_url") @db.Text
+  featured      Boolean         @default(false)
+  isActive      Boolean         @default(true) @map("is_active")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
 
+  transactions  Transaction[]
+  reviews       Review[]
+
+  @@index([platform, isActive])
+  @@map("consoles")
+}
+
+model PromoCode {
+  id            Int          @id @default(autoincrement())
+  code          String       @unique @db.VarChar(50)
+  description   String       @db.VarChar(255)
+  discountType  DiscountType @map("discount_type")
+  discountValue Int          @map("discount_value")
+  minOrder      Int          @default(0) @map("min_order")
+  maxDiscount   Int?         @map("max_discount")
+  usageLimit    Int?         @map("usage_limit")
+  usedCount     Int          @default(0) @map("used_count")
+  isActive      Boolean      @default(true) @map("is_active")
+  expiresAt     DateTime?    @map("expires_at")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  transactions  Transaction[]
+
+  @@map("promo_codes")
+}
+
+model Transaction {
+  id              Int               @id @default(autoincrement())
+  bookingCode     String            @unique @map("booking_code") @db.VarChar(40)
+  userId          Int?              @map("user_id")
+  consoleId       Int               @map("console_id")
+  promoCodeId     Int?              @map("promo_code_id")
+  customerName    String            @map("customer_name") @db.VarChar(255)
+  customerPhone   String            @map("customer_phone") @db.VarChar(30)
+  customerAddress String            @map("customer_address") @db.Text
+  deliveryMethod  DeliveryMethod    @default(DELIVERY) @map("delivery_method")
+  guaranteeType   GuaranteeType     @default(KTP) @map("guarantee_type")
+  quantity        Int               @default(1)
+  startDate       DateTime          @map("start_date")
+  endDate         DateTime          @map("end_date")
+  durationDays    Int               @map("duration_days")
+  pricePerDay     Int               @map("price_per_day")
+  subtotal        Int
+  discountAmount  Int               @default(0) @map("discount_amount")
+  deliveryFee     Int               @default(0) @map("delivery_fee")
+  adminFee        Int               @default(0) @map("admin_fee")
+  totalPrice      Int               @map("total_price")
+  paymentMethod   PaymentMethod     @map("payment_method")
+  paymentChannel  String            @map("payment_channel") @db.VarChar(60)
+  paymentStatus   PaymentStatus     @default(UNPAID) @map("payment_status")
+  status          TransactionStatus @default(PENDING)
+  notes           String?           @db.Text
+  adminNotes      String?           @map("admin_notes") @db.Text
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  user      User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  console   Console    @relation(fields: [consoleId], references: [id], onDelete: Restrict)
+  promoCode PromoCode? @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
+  review    Review?
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([bookingCode])
+  @@map("transactions")
+}
+
+model Review {
+  id            Int          @id @default(autoincrement())
+  userId        Int?         @map("user_id")
+  consoleId     Int?         @map("console_id")
+  transactionId Int?         @unique @map("transaction_id")
+  authorName    String       @map("author_name") @db.VarChar(120)
+  rating        Int
+  comment       String       @db.Text
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  console     Console?     @relation(fields: [consoleId], references: [id], onDelete: SetNull)
+  transaction Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@index([rating, createdAt])
+  @@map("reviews")
+}
